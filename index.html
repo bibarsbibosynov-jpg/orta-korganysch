@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Орда Қорғанысы — Стратегиялық Веб Ойын</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <span class="badge">СТРАТЕГИЯ</span>
+        <h1>Орда Қорғанысы</h1>
+      </div>
+      <div class="hud-stats">
+        <div class="pill gold"><span>Алтын:</span><strong id="goldVal">220</strong></div>
+        <div class="pill hp"><span>Қамал:</span><strong id="livesVal">20</strong></div>
+        <div class="pill wave"><span>Толқын:</span><strong id="waveVal">0 / 10</strong></div>
+        <div class="pill score"><span>Ұпай:</span><strong id="scoreVal">0</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button id="speedBtn" class="btn secondary" type="button">×1</button>
+        <button id="pauseBtn" class="btn secondary" type="button">Кідірту</button>
+        <button id="soundBtn" class="btn secondary" type="button" title="Дыбыс">🔊</button>
+        <button id="menuBtn" class="btn secondary" type="button">Мәзір</button>
+      </div>
+    </header>
+
+    <!-- Main workspace -->
+    <main class="workspace">
+      <div class="board-wrap">
+        <canvas id="gameCanvas" width="840" height="540"></canvas>
+
+        <!-- Start / Map Select Menu -->
+        <div id="menuOverlay" class="overlay">
+          <div class="modal menu-modal">
+            <p class="eyebrow">ТАКТИКАЛЫҚ ҚОРҒАНЫС</p>
+            <h2>Орда Қорғанысы</h2>
+            <p class="subtitle">
+              Жол бойына мұнаралар тұрғызып, 10 толқын жаудан қамалды қорғап қал. Картаны таңда:
+            </p>
+            <div class="map-grid" id="mapGrid"></div>
+            <div class="legend">
+              <span>🏹 Садақшы — жылдам, алысқа атады</span>
+              <span>💣 Зеңбірек — аумақтық соққы</span>
+              <span>❄️ Аяз — жауды баяулатады</span>
+              <span>⚡ Найзағай — 3 жауға бірдей тиеді</span>
+            </div>
+            <button id="startGameBtn" class="btn primary large" type="button">Ойынды бастау</button>
+          </div>
+        </div>
+
+        <!-- End Game Overlay -->
+        <div id="endOverlay" class="overlay hidden">
+          <div class="modal">
+            <p id="endTag" class="eyebrow">НӘТИЖЕ</p>
+            <h2 id="endTitle">Жеңіс!</h2>
+            <p id="endDesc" class="subtitle"></p>
+            <div class="end-stats">
+              <div><span>Ұпай</span><strong id="endScore">0</strong></div>
+              <div><span>Толқын</span><strong id="endWave">0</strong></div>
+              <div><span>Рекорд</span><strong id="endBest">0</strong></div>
+            </div>
+            <div class="end-actions">
+              <button id="retryBtn" class="btn primary" type="button">Қайта ойнау</button>
+              <button id="backMenuBtn" class="btn secondary" type="button">Карта таңдау</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Sidebar -->
+      <aside class="sidebar">
+        <section class="panel">
+          <h3>Мұнара салу</h3>
+          <p class="hint" id="buildHint">Мұнараны таңдап, жасыл алаңға қойыңыз.</p>
+          <div id="towerList" class="tower-list"></div>
+        </section>
+
+        <section class="panel" id="inspectorPanel">
+          <h3>Таңдалған нысан</h3>
+          <div id="inspectorEmpty" class="hint">
+            Күшейту немесе сату үшін картадағы мұнараны басыңыз.
+          </div>
+          <div id="inspectorBody" class="inspector-body hidden">
+            <div class="insp-head">
+              <strong id="inspName">Мұнара</strong>
+              <span id="inspLvl" class="lvl-tag">Деңгей 1</span>
+            </div>
+            <div id="inspStats" class="insp-stats"></div>
+            <div class="insp-actions">
+              <button id="upgradeBtn" class="btn primary" type="button">Күшейту</button>
+              <button id="sellBtn" class="btn danger" type="button">Сату</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Қолбасшы қабілеттері</h3>
+          <div class="ability-list">
+            <button id="rainBtn" class="ability-btn" type="button">
+              <span>☄️ Жебе жаңбыры</span>
+              <small id="rainCd">Дайын</small>
+            </button>
+            <button id="freezeBtn" class="ability-btn" type="button">
+              <span>🧊 Мұз дауылы</span>
+              <small id="freezeCd">Дайын</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel wave-panel">
+          <div class="wave-info">
+            <span id="waveStatus">Дайындық уақыты</span>
+            <strong id="wavePreview">Келесі: Барлаушылар</strong>
+          </div>
+          <button id="nextWaveBtn" class="btn primary full" type="button">Толқынды бастау</button>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
